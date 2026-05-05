@@ -27,10 +27,10 @@ class _SplashScreenState extends State<SplashScreen> {
     if (!mounted) return;
 
     // 🚀 นำทางไปหน้า Home และ "ทำลาย" หน้า Splash ทิ้ง (เหมือนเรียก finish() แล้ว startActivity())
-    // Navigator.pushReplacement(
-    //   context,
-      MaterialPageRoute(builder: (context) => const HomePage());
-    // );
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const HomePage()),
+    );
   }
 
   @override
@@ -44,7 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
             // โลโก้ของคุณ
             Image.asset(
               'assets/icon_logo_launch.png',
-              width: 24,
+              width: 120,
             ),
             const SizedBox(height: 24), // ระยะห่าง
             // วงกลมหมุนๆ โชว์ว่ากำลังโหลด (เหมือน ProgressBar)

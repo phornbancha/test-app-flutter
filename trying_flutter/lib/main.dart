@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart'; // อิมพอร์ตหน้าที่สร้างไว้
+import 'screens/home_screen.dart';
+import 'package:provider/provider.dart';
+import 'controllers/home_controller.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => HomeController()),
+      ],
+      child: const MyApp(),
+    ),);
+  
 }
 
 class MyApp extends StatelessWidget {
