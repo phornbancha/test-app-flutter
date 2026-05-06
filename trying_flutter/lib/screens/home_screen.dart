@@ -1,96 +1,175 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../controllers/home_controller.dart';
+import '../utils/app_spacing.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../models/news_item_data.dart';
+import '../widgets/news_item_widget.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // ดึง Controller มาใช้งาน
+    final homeController = context.watch<HomeController>();
+
     return Scaffold(
-      // ส่วนแถบด้านบน
-      appBar: AppBar(
-        title: const Text('Home Page'),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_none),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      
-      // ส่วนเนื้อหาหลัก
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ส่วนแบนเนอร์หรือการ์ดต้อนรับ
-            Card(
-              elevation: 4,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15),
-              ),
-              color: Theme.of(context).colorScheme.primaryContainer,
-              child: const Padding(
-                padding: EdgeInsets.all(20.0),
-                child: Row(
+      body: SafeArea(
+        child: homeController.isLoading
+            ? const Center(
+                child: CircularProgressIndicator(),
+              ) // ถ้าโหลดอยู่โชว์วงกลม
+            : SingleChildScrollView(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.auto_awesome, size: 40),
-                    SizedBox(width: 15),
+                    // logo headder
+                    _buildHomeHeaderLogo(),
+
+                    // card good afternoon
+                    _buildHomeCardHello(),
                     Text(
-                      'Welcome Back!',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      'Selected: ${homeController.selectedMenu}',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
+
+                    const SizedBox(height: 20),
+
+                    _buildHomeNewsContent(homeController.newsList)
+                  
                   ],
                 ),
               ),
+      ),
+    );
+  }
+
+  Widget _buildHomeHeaderLogo() {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          SvgPicture.asset('assets/icon_home_head_title.svg', width: 120),
+          AppGap.gapH8,
+          Text(
+            'Welcome to TeamLink',
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHomeCardHello() {
+    return Card(
+      color: Colors.blue,
+      child: Padding(
+        padding: const EdgeInsets.only(
+          left: 12.0,
+          top: 16.0,
+          bottom: 16.0,
+          right: 12.0,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            AppGap.gapW16,
+            Text(
+              'Good Afternoon',
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
-            
-            const SizedBox(height: 25),
-            const Text(
-              'Menu Categories',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 15),
-            
-            // ส่วนเมนูแบบ Grid
-            GridView.count(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
+            AppGap.gapW16,
+            Row(
               children: [
-                _buildMenuCard(Icons.article, 'Articles', Colors.blue),
-                _buildMenuCard(Icons.settings, 'Settings', Colors.orange),
-                _buildMenuCard(Icons.person, 'Profile', Colors.green),
-                _buildMenuCard(Icons.favorite, 'Favorites', Colors.red),
+                SvgPicture.asset('assets/icon_home_morning.svg', width: 24),
+                AppGap.gapW8,
+                Text(
+                  'Monday, 7 Aug 2023',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.white,
+                  ),
+                ),
               ],
             ),
           ],
         ),
       ),
-      
-      // ปุ่ม Action ด้านล่าง
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        child: const Icon(Icons.add),
-      ),
     );
   }
 
-  // Widget ตัวช่วยสร้างปุ่มเมนู
-  Widget _buildMenuCard(IconData icon, String title, Color color) {
-    return Card(
-      elevation: 2,
-      child: InkWell(
-        onTap: () {},
+  Widget _buildHomeNewsContent(List<NewsItemData> newsList) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.max,
+      children: [
+        Text(
+          'News & Announcement',
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
+        ),
+        AppGap.gapH12,
+        SizedBox(
+          // ⚠️ สำคัญมาก: ต้องกำหนดความสูงตายตัวให้ Horizontal ListView
+          // คำนวณจากรูป 154 + ตัวหนังสือประมาณ 70-80 = ให้ความสูงสัก 240
+          height: 240,
+          child: ListView.builder(
+            // scrollDirection คือตัวกำหนดให้เลื่อนแนวนอน (เหมือน LinearLayoutManager.HORIZONTAL)
+            scrollDirection: Axis.horizontal,
+
+            itemCount: newsList.length,
+            itemBuilder: (context, index) {
+              final item = newsList[index];
+
+              return NewsItemWidget(
+                item: item,
+                onTap: () {
+                  // Action เมื่อผู้ใช้กดที่การ์ดข่าว (เหมือน newsMenuClickListener)
+                  debugPrint("คลิกข่าว: ${item.titleName}");
+                  // TODO: Navigator.push ไปหน้า Detail
+                },
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMenuCard(
+    BuildContext context,
+    IconData icon,
+    String title,
+    Color color,
+  ) {
+    return InkWell(
+      onTap: () {
+        // การเรียกใช้ Logic: สั่งให้ Controller อัปเดตข้อมูล
+        context.read<HomeController>().updateSelectedMenu(title);
+      },
+      child: Card(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 40, color: color),
-            const SizedBox(height: 10),
-            Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
+            Icon(icon, color: color, size: 40),
+            Text(title),
           ],
         ),
       ),
