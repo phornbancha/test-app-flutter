@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/news_item_data.dart'; 
 
 class HomeController extends ChangeNotifier {
   // Logic: เก็บสถานะว่าเลือกเมนูอะไรล่าสุด
@@ -26,4 +27,23 @@ class HomeController extends ChangeNotifier {
     _isLoading = false;
     notifyListeners();
   }
+
+
+  List<NewsItemData> newsList = [
+    NewsItemData(
+      titleName: "ระบบขัดข้องชั่วคราว",
+      description: "กำลังปรับปรุงเซิร์ฟเวอร์ประจำเดือน",
+      urlImage: "https://picsum.photos/400/200", // รูปจำลอง
+    ),
+    NewsItemData(
+      titleName: "อัปเดตฟีเจอร์ใหม่ V2.0",
+      description: "เพิ่มระบบลางานผ่านแอปพลิเคชัน",
+      urlImage: "https://picsum.photos/400/201", 
+    ),
+    NewsItemData(
+      titleName: "กิจกรรม Townhall",
+      description: "เจอกันวันศุกร์นี้ที่ห้องประชุมใหญ่",
+      urlImage: "https://picsum.photos/400/202",
+    ),
+  ];
 }
