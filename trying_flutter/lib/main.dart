@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'screens/splash_screen.dart'; // อิมพอร์ตหน้าที่สร้างไว้
-import 'screens/home_screen.dart';
+import 'features/splash/screens/splash_screen.dart';
 import 'package:provider/provider.dart';
-import 'controllers/home_controller.dart';
+import 'features/home/controllers/home_controller.dart';
 
 void main() {
   runApp(MultiProvider(
