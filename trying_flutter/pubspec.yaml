@@ -38,6 +38,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.2.4
   flutter_native_splash: ^2.4.7
+  flutter_gen: ^5.4.0
+  freezed_annotation: ^3.1.0
 
 dev_dependencies:
   flutter_test:
@@ -50,6 +52,9 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
+  build_runner: ^2.15.0
+  flutter_gen_runner: ^5.4.0
+  freezed: ^3.2.5
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -63,10 +68,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/icon_logo_launch.png
-    - assets/icon_home_head_title.svg
-    - assets/icon_home_morning.svg
-    - assets/icon_default_image_news.svg
+    - assets/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -99,3 +101,8 @@ flutter_native_splash:
   # ลบบรรทัด image: ออกให้หมด ทั้งส่วนปกติและ android_12
   android_12:
     color: "#ffffff"
+
+flutter_gen:
+  output: lib/gen/
+  integrations:
+    flutter_svg: true # สั่งให้มันรองรับ SVG ด้วย

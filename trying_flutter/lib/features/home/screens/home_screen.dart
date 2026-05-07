@@ -1,8 +1,9 @@
+// lib/features/home/screens/home_screen.dart
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../controllers/home_controller.dart';
-import '../utils/app_spacing.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
+import 'package:trying_flutter/core/utils/app_spacing.dart';
+import '../controllers/home_controller.dart';
 import '../models/news_item_data.dart';
 import '../widgets/news_item_widget.dart';
 
@@ -11,26 +12,20 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ดึง Controller มาใช้งาน
     final homeController = context.watch<HomeController>();
 
     return Scaffold(
       body: SafeArea(
         child: homeController.isLoading
-            ? const Center(
-                child: CircularProgressIndicator(),
-              ) // ถ้าโหลดอยู่โชว์วงกลม
+            ? const Center(child: CircularProgressIndicator())
             : SingleChildScrollView(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // logo headder
-                    _buildHomeHeaderLogo(),
-
-                    // card good afternoon
-                    _buildHomeCardHello(),
+                    const _HomeHeaderLogo(),
+                    const _HomeCardHello(),
                     Text(
                       'Selected: ${homeController.selectedMenu}',
                       style: const TextStyle(
@@ -38,67 +33,70 @@ class HomePage extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
-                    const SizedBox(height: 20),
-
-                    _buildHomeNewsContent(homeController.newsList)
-                  
+                    AppGap.gapH20,
+                    _HomeNewsContent(newsList: homeController.newsList),
                   ],
                 ),
               ),
       ),
     );
   }
+}
 
-  Widget _buildHomeHeaderLogo() {
+// ---------------------------------------------------------------------------
+// Private Sub-Widgets (เหมือนแยก @Composable ย่อยๆ ใน Jetpack Compose)
+// ---------------------------------------------------------------------------
+
+class _HomeHeaderLogo extends StatelessWidget {
+  const _HomeHeaderLogo();
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.max,
         children: [
           SvgPicture.asset('assets/icon_home_head_title.svg', width: 120),
           AppGap.gapH8,
-          Text(
+          const Text(
             'Welcome to TeamLink',
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildHomeCardHello() {
+class _HomeCardHello extends StatelessWidget {
+  const _HomeCardHello();
+
+  @override
+  Widget build(BuildContext context) {
     return Card(
       color: Colors.blue,
       child: Padding(
-        padding: const EdgeInsets.only(
-          left: 12.0,
-          top: 16.0,
-          bottom: 16.0,
-          right: 12.0,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.max,
           children: [
-            AppGap.gapW16,
-            Text(
+            const Text(
               'Good Afternoon',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
             ),
-            AppGap.gapW16,
+            AppGap.gapH8,
             Row(
               children: [
                 SvgPicture.asset('assets/icon_home_morning.svg', width: 24),
                 AppGap.gapW8,
-                Text(
+                const Text(
                   'Monday, 7 Aug 2023',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.normal,
                     color: Colors.white,
@@ -111,15 +109,21 @@ class HomePage extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildHomeNewsContent(List<NewsItemData> newsList) {
+class _HomeNewsContent extends StatelessWidget {
+  final List<NewsItemData> newsList;
+
+  const _HomeNewsContent({required this.newsList});
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.max,
       children: [
-        Text(
+        const Text(
           'News & Announcement',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: Colors.black,
@@ -127,22 +131,16 @@ class HomePage extends StatelessWidget {
         ),
         AppGap.gapH12,
         SizedBox(
-          // ⚠️ สำคัญมาก: ต้องกำหนดความสูงตายตัวให้ Horizontal ListView
-          // คำนวณจากรูป 154 + ตัวหนังสือประมาณ 70-80 = ให้ความสูงสัก 240
           height: 240,
           child: ListView.builder(
-            // scrollDirection คือตัวกำหนดให้เลื่อนแนวนอน (เหมือน LinearLayoutManager.HORIZONTAL)
             scrollDirection: Axis.horizontal,
-
             itemCount: newsList.length,
             itemBuilder: (context, index) {
               final item = newsList[index];
-
               return NewsItemWidget(
                 item: item,
                 onTap: () {
-                  // Action เมื่อผู้ใช้กดที่การ์ดข่าว (เหมือน newsMenuClickListener)
-                  debugPrint("คลิกข่าว: ${item.titleName}");
+                  debugPrint('คลิกข่าว: ${item.titleName}');
                   // TODO: Navigator.push ไปหน้า Detail
                 },
               );
@@ -150,29 +148,6 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildMenuCard(
-    BuildContext context,
-    IconData icon,
-    String title,
-    Color color,
-  ) {
-    return InkWell(
-      onTap: () {
-        // การเรียกใช้ Logic: สั่งให้ Controller อัปเดตข้อมูล
-        context.read<HomeController>().updateSelectedMenu(title);
-      },
-      child: Card(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: color, size: 40),
-            Text(title),
-          ],
-        ),
-      ),
     );
   }
 }

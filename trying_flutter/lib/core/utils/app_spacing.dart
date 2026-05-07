@@ -1,6 +1,8 @@
+// lib/core/utils/app_spacing.dart
 import 'package:flutter/material.dart';
 
-// ใช้คำนำหน้า 'Gap' หรือ 'AppGap' เพื่อให้เวลาพิมพ์ในโค้ดแล้วมัน Suggest ขึ้นมาง่ายๆ
+/// Design token สำหรับระยะห่าง — เหมือน dimens.xml ใน Android
+/// ใช้ prefix 'AppGap' เพื่อให้ IDE auto-suggest ได้ง่าย
 class AppGap {
   // แนวนอน (Width)
   static const gapW4 = SizedBox(width: 4);
@@ -14,6 +16,7 @@ class AppGap {
   static const gapH8 = SizedBox(height: 8);
   static const gapH12 = SizedBox(height: 12);
   static const gapH16 = SizedBox(height: 16);
+  static const gapH20 = SizedBox(height: 20);
   static const gapH24 = SizedBox(height: 24);
   static const gapH32 = SizedBox(height: 32);
 }
